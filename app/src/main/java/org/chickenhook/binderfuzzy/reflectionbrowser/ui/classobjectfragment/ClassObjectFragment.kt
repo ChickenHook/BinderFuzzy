@@ -35,7 +35,6 @@ class ClassObjectFragment : Fragment() {
 
         arguments?.let {
             obj = BrowserImpl.getObjectById(it.getInt(ARG_OBJ_ID))!!
-            setTitle(obj::class.java.name)
         }
     }
 
@@ -62,6 +61,7 @@ class ClassObjectFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        setTitle(obj::class.java.name)
     }
 
     private fun setTitle(title: String) {

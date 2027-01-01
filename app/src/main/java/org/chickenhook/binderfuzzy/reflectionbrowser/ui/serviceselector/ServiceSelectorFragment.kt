@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.chickenhook.binderfuzzy.R
+import org.chickenhook.binderfuzzy.reflectionbrowser.ReflectionBrowser
 import org.chickenhook.binderfuzzy.reflectionbrowser.impl.BrowserImpl
 import org.chickenhook.binderfuzzy.reflectionbrowser.ui.serviceselector.items.ClassItem
 
@@ -23,8 +24,9 @@ class ServiceSelectorFragment : Fragment() {
 
     private var listener: OnListFragmentInteractionListener? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onResume() {
+        super.onResume()
+        (activity as? ReflectionBrowser)?.supportActionBar?.setTitle(R.string.app_name)
     }
 
     override fun onCreateView(
